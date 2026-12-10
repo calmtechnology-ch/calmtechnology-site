@@ -281,6 +281,10 @@ app.delete('/api/pg/:table/:id', requireAuth, async (req, res) => {
 
 // ── Routes Pages dashboard ───────────────────────────────────────────────────
 
+app.get("/outils", (req, res) =>
+  res.sendFile(path.join(__dirname, "public", "outils.html"))
+);
+
 app.get("/pages-admin", (req, res) =>
   res.sendFile(path.join(__dirname, "public", "pages-admin.html"))
 );

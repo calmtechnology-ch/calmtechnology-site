@@ -1,114 +1,345 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard</title>
+  <title>CalmTechnology — Réalisations embarquées, voix et ESP32-S3</title>
+  <meta name="description" content="Je fabrique des objets calmes et utiles autour de l'ESP32-S3, du M5Stack CoreS3 et de la voix : répétiteur d'anglais, carnet vocal, bibliothèque VoiceKit et outils open source." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg:#f8fafc; --surface:#ffffff; --border:#e2e8f0;
-      --text:#0f172a; --muted:#64748b; --light:#94a3b8;
-      --accent:#3ecf8e; --radius:12px;
-      --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
-      --shadow-md:0 4px 16px rgba(0,0,0,.10);
-    }
-    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
-    header { height:56px; background:var(--surface); border-bottom:1px solid var(--border); padding:0 28px; display:flex; align-items:center; justify-content:space-between; }
-    .logo { display:flex; align-items:center; gap:10px; font-size:15px; font-weight:600; text-decoration:none; color:var(--text); }
-    .logo-dot { width:10px; height:10px; border-radius:50%; background:var(--accent); }
-    .status-pill { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); background:var(--bg); border:1px solid var(--border); padding:4px 12px; border-radius:99px; }
-    .dot-green { width:7px; height:7px; border-radius:50%; background:#22c55e; }
-    .hero { padding:56px 28px 40px; text-align:center; }
-    .hero h1 { font-size:32px; font-weight:700; letter-spacing:-.02em; margin-bottom:12px; }
-    .hero p { font-size:15px; color:var(--muted); max-width:440px; margin:0 auto; line-height:1.6; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; max-width:900px; margin:0 auto; padding:0 28px 60px; width:100%; min-height:160px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:14px; transition:box-shadow .15s,transform .15s,border-color .15s; position:relative; overflow:hidden; }
-    .card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--card-color,var(--accent)); opacity:0; transition:opacity .15s; }
-    .card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); border-color:#c8d9e8; }
-    .card:hover::after { opacity:1; }
-    .card-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; }
-    .card-icon svg { width:20px; height:20px; }
-    .card-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin-bottom:2px; }
-    .card h2 { font-size:16px; font-weight:600; }
-    .card p { font-size:13px; color:var(--muted); line-height:1.55; flex:1; }
-    .card-arrow { display:flex; align-items:center; gap:4px; font-size:12px; font-weight:500; color:var(--card-color,var(--accent)); margin-top:4px; }
-    .loading { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; grid-column:1/-1; padding:40px; color:var(--light); }
-    .spinner { width:20px; height:20px; border:2px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation:spin .65s linear infinite; }
-    @keyframes spin { to { transform:rotate(360deg); } }
-    footer { margin-top:auto; padding:20px 28px; text-align:center; font-size:12px; color:var(--light); border-top:1px solid var(--border); }
-  </style>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-<header>
-  <a class="logo" href="/"><span class="logo-dot"></span>Dashboard</a>
-  <div class="status-pill"><span class="dot-green"></span>En ligne</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+      </span>
+      CalmTechnology
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="nav-link" href="#projets">Projets</a>
+      <a class="nav-link" href="#tutoriels">Tutoriels</a>
+      <a class="nav-link nav-link-tools" href="/outils">Mes outils</a>
+    </nav>
+  </div>
 </header>
-<section class="hero">
-  <h1>Bienvenue &#128075;</h1>
-  <p>Selectionnez un outil pour commencer.</p>
-</section>
-<div class="grid" id="grid">
-  <div class="loading"><div class="spinner"></div><span>Chargement...</span></div>
-</div>
-<footer>calmtechnology.ch &mdash; Node.js / Express / Supabase</footer>
-<script>
-const ICONS = {
-  database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
-  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
-  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
-  chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
-  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
-  globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
-  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
-  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
-  lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
-};
 
-function icon(name, color) {
-  const p = ICONS[name] || ICONS.globe;
-  return `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.7">${p}</svg>`;
-}
+<main>
+  <!-- Introduction courte à la première personne -->
+  <section class="intro">
+    <div class="container">
+      <span class="intro-kicker">ESP32-S3 &middot; Voix &middot; Open source</span>
+      <h1>Je fabrique de petits objets électroniques calmes pour le quotidien.</h1>
+      <p class="intro-lead">
+        Sur CalmTechnology, je partage mes réalisations autour de l’ESP32-S3 et du M5Stack CoreS3 : des appareils dédiés à une tâche précise, comme répéter des phrases en anglais, dicter des notes de laboratoire ou installer un firmware depuis un navigateur.
+      </p>
+    </div>
+  </section>
 
-function esc(s) {
-  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-async function loadPages() {
-  const grid = document.getElementById('grid');
-  try {
-    const res = await fetch('/api/pages');
-    if (!res.ok) throw new Error();
-    const pages = await res.json();
-    if (!pages.length) {
-      grid.innerHTML = '<div class="loading"><p>Aucune page configuree.</p></div>';
-      return;
-    }
-    grid.innerHTML = pages.map(p => `
-      <a class="card" href="${esc(p.url)}" style="--card-color:${esc(p.color)};--card-bg:${esc(p.bg_color)};">
-        <div class="card-icon" style="background:${esc(p.bg_color)};">
-          ${icon(p.icon, p.color)}
+  <!-- Projet à la une -->
+  <section class="featured-section" aria-labelledby="featured-heading">
+    <div class="container">
+      <article class="featured-card">
+        <div class="featured-header">
+          <span class="badge">Projet à la une</span>
+          <span class="hardware-pill">ESP32-S3 / M5Stack CoreS3</span>
         </div>
+
+        <h2 class="featured-title" id="featured-heading">Répétiteur d’anglais sur ESP32-S3</h2>
+
+        <p class="featured-quote">
+          « J’écoute une phrase en anglais, je la répète, puis je réécoute ma voix pour comparer. »
+        </p>
+
+        <p class="featured-context">
+          Je voulais m’entraîner à l’oral sans sortir mon téléphone ni ouvrir dix onglets. Ce petit boîtier autonome s’appuie sur mon socle audio ESP32-S3 (micro, haut-parleur et écran tactile) pour travailler la prononciation quelques minutes par jour, en toute simplicité.
+        </p>
+
+        <!-- Fonctionnement en trois étapes illustrées simplement -->
+        <div class="steps-grid" aria-label="Fonctionnement en trois étapes">
+          <div class="step-card">
+            <div class="step-top">
+              <span class="step-num">1</span>
+              <span class="step-illustration" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+              </span>
+            </div>
+            <h3>J’écoute la phrase</h3>
+            <p>L’ESP32-S3 prononce une phrase courte en anglais sur son haut-parleur intégré.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <span class="step-num">2</span>
+              <span class="step-illustration" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Je la répète à voix haute</h3>
+            <p>J’appuie pour enregistrer ma voix au micro, directement sur le boîtier, sans écran distrayant.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <span class="step-num">3</span>
+              <span class="step-illustration" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                  <path d="M3 3v5h5"/>
+                  <path d="M10 10v4l3 2"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Je réécoute et je compare</h3>
+            <p>Le boîtier rejoue mon enregistrement juste après le modèle pour corriger l’accent et le rythme.</p>
+          </div>
+        </div>
+
+        <div class="featured-actions">
+          <a class="btn btn-primary" href="https://github.com/calmtechnology-ch/VoiceKit" target="_blank" rel="noopener noreferrer">
+            Voir le code
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a class="btn" href="https://calmtechnology-ch.github.io/fr/articles/pourquoi-avoir-cree-voicekit/" target="_blank" rel="noopener noreferrer">
+            Lire le tutoriel
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Trois entrées sous le projet à la une -->
+  <section class="entries-section" aria-label="Accès rapides">
+    <div class="container">
+      <div class="entries-grid">
+        <a class="entry-card" href="#projets">
+          <span class="entry-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2"/>
+              <rect x="9" y="9" width="6" height="6"/>
+              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+            </svg>
+          </span>
+          <span class="entry-title">
+            Découvrir les projets
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+          <span class="entry-desc">Explorer mes réalisations ESP32-S3, bibliothèques vocales et outils open source.</span>
+        </a>
+
+        <a class="entry-card" href="#tutoriels">
+          <span class="entry-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+          </span>
+          <span class="entry-title">
+            Lire un tutoriel
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+          <span class="entry-desc">Accéder aux guides pratiques déjà publiés sur mon site et mes dépôts GitHub.</span>
+        </a>
+
+        <a class="entry-card" href="/outils">
+          <span class="entry-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </span>
+          <span class="entry-title">
+            Mes outils
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+          <span class="entry-desc">Ouvrir mon tableau de bord personnel (horloge, Supabase Manager et gestion des pages).</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Projets -->
+  <section class="content-section" id="projets" aria-labelledby="projets-heading">
+    <div class="container">
+      <div class="section-head">
         <div>
-          <div class="card-label">${esc(p.url.replace('/', '').toUpperCase() || 'PAGE')}</div>
-          <h2>${esc(p.title)}</h2>
+          <h2 id="projets-heading">Mes réalisations</h2>
+          <p>Des projets concrets que je conçois, teste sur matériel réel et publie en open source.</p>
         </div>
-        <p>${esc(p.description)}</p>
-        <div class="card-arrow">
-          Ouvrir
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </div>
-      </a>`).join('');
-  } catch {
-    grid.innerHTML = '<div class="loading"><p>Erreur de chargement des pages.</p></div>';
-  }
-}
+        <a class="section-ext-link" href="https://calmtechnology-ch.github.io/fr/projects/" target="_blank" rel="noopener noreferrer">
+          Voir tout le catalogue sur calmtechnology-ch.github.io
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
 
-loadPages();
-</script>
+      <div class="cards-grid">
+        <article class="project-card">
+          <div class="project-meta">
+            <span class="tag">ESP32-S3</span>
+            <span class="tag">C++17</span>
+            <span class="tag">Bibliothèque</span>
+          </div>
+          <h3>VoiceKit</h3>
+          <p>
+            Ma bibliothèque vocale C++17 pour M5Stack CoreS3. Elle gère la synthèse vocale (TTS), la reconnaissance vocale (STT), la conversation en temps réel avec Google Gemini Live et OpenAI Realtime, le Push-to-Talk en deux clics et l’interface LVGL 9.
+          </p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://github.com/calmtechnology-ch/VoiceKit" target="_blank" rel="noopener noreferrer">Voir le code</a>
+            <a class="btn" href="https://github.com/calmtechnology-ch/VoiceKit/blob/main/docs/QUICK_START.md" target="_blank" rel="noopener noreferrer">Lire le tutoriel</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-meta">
+            <span class="tag">M5Stack CoreS3</span>
+            <span class="tag">LVGL 9</span>
+            <span class="tag">Application</span>
+          </div>
+          <h3>VoiceJournal</h3>
+          <p>
+            Un carnet de laboratoire vocal embarqué sur CoreS3. Je dicte mes observations directement sur l’appareil : un moteur hors ligne structure les notes dans la mémoire LittleFS, avec une interface tactile claire.
+          </p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://github.com/calmtechnology-ch/VoiceJournal" target="_blank" rel="noopener noreferrer">Voir le code</a>
+            <a class="btn" href="https://github.com/calmtechnology-ch/VoiceJournal/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener noreferrer">Lire le tutoriel</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-meta">
+            <span class="tag">WebUSB</span>
+            <span class="tag">OTA HTTPS</span>
+            <span class="tag">Démo en ligne</span>
+          </div>
+          <h3>ESP32-AppDistribution</h3>
+          <p>
+            Un installateur web USB et un système de mise à jour OTA en HTTPS pour flasher des applications ESP32-S3 précompilées depuis un simple navigateur, sans installer d’environnement de développement.
+          </p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://calmtechnology-ch.github.io/ESP32-AppDistribution/" target="_blank" rel="noopener noreferrer">Essayer la démo</a>
+            <a class="btn" href="https://github.com/calmtechnology-ch/ESP32-AppDistribution" target="_blank" rel="noopener noreferrer">Voir le code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-meta">
+            <span class="tag">M5Stack CoreS3</span>
+            <span class="tag">Réseau</span>
+            <span class="tag">Diagnostic</span>
+          </div>
+          <h3>CoreS3-DebugMonitor</h3>
+          <p>
+            Un outil léger de diagnostic réseau pour observer ce qui se passe sur un M5Stack CoreS3 en fonctionnement, sans encombrer la mémoire ni ralentir le firmware principal.
+          </p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://github.com/calmtechnology-ch/CoreS3-DebugMonitor" target="_blank" rel="noopener noreferrer">Voir le code</a>
+            <a class="btn" href="https://github.com/calmtechnology-ch/CoreS3-DebugMonitor/blob/main/docs/INTEGRATION_GUIDE.md" target="_blank" rel="noopener noreferrer">Lire le tutoriel</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-meta">
+            <span class="tag">Méthode</span>
+            <span class="tag">Documentation</span>
+            <span class="tag">Open source</span>
+          </div>
+          <h3>CalmTechnology-DevToolkit</h3>
+          <p>
+            Le cadre méthodologique que j’utilise pour structurer mes projets logiciels et embarqués assistés par IA, avec des portes qualité, des guides de démarrage en français et des modèles réutilisables.
+          </p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://github.com/calmtechnology-ch/CalmTechnology-DevToolkit" target="_blank" rel="noopener noreferrer">Voir le code</a>
+            <a class="btn" href="https://github.com/calmtechnology-ch/CalmTechnology-DevToolkit/blob/main/docs/GETTING_STARTED.fr.md" target="_blank" rel="noopener noreferrer">Lire le tutoriel</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Tutoriels -->
+  <section class="content-section" id="tutoriels" aria-labelledby="tutoriels-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="tutoriels-heading">Tutoriels et guides</h2>
+          <p>Des articles et guides pratiques déjà en ligne pour comprendre mes choix techniques et reproduire mes montages.</p>
+        </div>
+        <a class="section-ext-link" href="https://calmtechnology-ch.github.io/fr/articles/" target="_blank" rel="noopener noreferrer">
+          Tous les articles sur calmtechnology-ch.github.io
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <div class="tutorials-list">
+        <article class="tutorial-card">
+          <span class="tutorial-source">calmtechnology-ch.github.io</span>
+          <h3>Pourquoi j’ai créé VoiceKit ?</h3>
+          <p>Retour d’expérience sur la conception de ma bibliothèque vocale pour M5Stack CoreS3 et les contraintes audio de l’ESP32-S3.</p>
+          <div class="card-actions">
+            <a class="btn btn-soft" href="https://calmtechnology-ch.github.io/fr/articles/pourquoi-avoir-cree-voicekit/" target="_blank" rel="noopener noreferrer">Lire le tutoriel</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card">
+          <span class="tutorial-source">GitHub &middot; VoiceKit</span>
+          <h3>Démarrer rapidement avec VoiceKit</h3>
+          <p>Installation PlatformIO, configuration du M5Stack CoreS3 et premier exemple vocal prêt à compiler.</p>
+          <div class="card-actions">
+            <a class="btn btn-soft" href="https://github.com/calmtechnology-ch/VoiceKit/blob/main/docs/QUICK_START.md" target="_blank" rel="noopener noreferrer">Lire le tutoriel</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card">
+          <span class="tutorial-source">GitHub &middot; VoiceJournal</span>
+          <h3>Guide d’utilisation de VoiceJournal</h3>
+          <p>Comment dicter, classer et relire des notes sur le carnet vocal embarqué pour M5Stack CoreS3.</p>
+          <div class="card-actions">
+            <a class="btn btn-soft" href="https://github.com/calmtechnology-ch/VoiceJournal/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener noreferrer">Lire le tutoriel</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card">
+          <span class="tutorial-source">GitHub &middot; CalmTechnology-DevToolkit</span>
+          <h3>Démarrer avec CalmTechnology-DevToolkit</h3>
+          <p>Guide en français pour organiser un dépôt avec des étapes vérifiables et une documentation claire.</p>
+          <div class="card-actions">
+            <a class="btn btn-soft" href="https://github.com/calmtechnology-ch/CalmTechnology-DevToolkit/blob/main/docs/GETTING_STARTED.fr.md" target="_blank" rel="noopener noreferrer">Lire le tutoriel</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>CalmTechnology &mdash; Réalisations personnelles autour de l’ESP32-S3 et du logiciel libre</span>
+    <div class="footer-links">
+      <a href="https://calmtechnology-ch.github.io/fr/" target="_blank" rel="noopener noreferrer">Site statique</a>
+      <a href="https://github.com/calmtechnology-ch" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/outils">Mes outils</a>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>

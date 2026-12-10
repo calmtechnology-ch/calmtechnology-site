@@ -4,7 +4,8 @@ Application web **Node.js / Express** connectée à **PostgreSQL (Supabase)** et
 
 ## Fonctionnalités
 
-- **Dashboard (`/`)** : Page d'accueil (`public/index.html`) affichant dynamiquement les cartes des outils actifs stockés dans la table PostgreSQL `pages`.
+- **Vitrine publique (`/`)** : Page d'accueil (`public/index.html`) présentant CalmTechnology, le répétiteur d'anglais sur ESP32-S3 à la une, les réalisations open source et les tutoriels.
+- **Mes outils (`/outils`)** : Tableau de bord personnel (`public/outils.html`) affichant dynamiquement les cartes des outils actifs stockés dans la table PostgreSQL `pages`.
 - **Supabase Manager (`/supabase`)** : Interface CRUD pour consulter, ajouter, modifier et supprimer des enregistrements dans les tables PostgreSQL.
 - **Gestion des pages (`/pages-admin`)** : Interface d'administration pour ajouter, modifier, réorganiser ou activer/désactiver les cartes affichées sur le dashboard.
 - **Horloge & Calendrier (`/clock.html`)** : Horloge analogique et calendrier mensuel.
