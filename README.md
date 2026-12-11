@@ -41,7 +41,7 @@ Au premier démarrage, le serveur crée automatiquement la table `pages` et ins�
    ```bash
    npm start
    ```
-   Le site est accessible sur **http://localhost:3000** (ou sur le port défini par la variable `PORT`).
+   Le site est accessible sur **http://localhost:4000** (ou sur le port défini par la variable `PORT`).
 
 ## Structure du projet
 
@@ -80,10 +80,10 @@ Consultez le guide détaillé dans [DEPLOY_TO_RENDER.md](DEPLOY_TO_RENDER.md).
 
 ## Dépannage (Windows)
 
-Si le port `3000` est déjà occupé, vérifiez quel processus l'utilise :
+Si le port `4000` est déjà occupé, vérifiez quel processus l'utilise :
 
 ```powershell
-netstat -ano | findstr ":3000"
+netstat -ano | findstr ":4000"
 ```
 
 ## Licence

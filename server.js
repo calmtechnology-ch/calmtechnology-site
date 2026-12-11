@@ -4,7 +4,7 @@ require("dotenv").config();
 const { Pool } = require("pg");
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 4000;
 
 // Pool PostgreSQL / Supabase
 const pool = new Pool({
